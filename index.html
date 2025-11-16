@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Abdullah Web Design — عبدالله لتطوير وتصميم الويب</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071823;
+      --card:#0f2a33;
+      --muted:#9fb0b6;
+      --accent-start:#00c389;
+      --accent-end:#f2c94c;
+      --glass: rgba(255,255,255,0.03);
+      --glow: rgba(0,195,137,0.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#071823 0%, #072b34 100%);
+      color:#e6f0f2;
+      min-height:100vh;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:28px;
+    }
+    .page{
+      width:100%;
+      max-width:420px;
+      position:relative;
+    }
+    /* blinking edge lights */
+    .page::before,.page::after{
+      content:"";
+      position:fixed;
+      left:0; right:0;
+      height:40px;
+      pointer-events:none;
+      mix-blend-mode:screen;
+      background:linear-gradient(90deg, transparent, rgba(0,195,137,0.06), transparent);
+      top:12px;
+      animation: glow 3s ease-in-out infinite;
+      filter:blur(14px);
+    }
+    .page::after{
+      top:auto; bottom:12px;
+      animation-direction:reverse;
+    }
+    @keyframes glow{
+      0%{opacity:0.25; transform:translateY(-3px)}
+      50%{opacity:1; transform:translateY(0px)}
+      100%{opacity:0.25; transform:translateY(-3px)}
+    }
+    header{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(180deg,var(--accent-start),var(--accent-end));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:800;color:#072b34;font-family:Cairo, sans-serif;
+      box-shadow:0 8px 18px rgba(0,0,0,0.6), 0 0 18px rgba(0,195,137,0.08) inset;
+    }
+    .brand{
+      display:flex;flex-direction:column;
+    }
+    .brand .name{font-family:Cairo, sans-serif; font-weight:800; color:var(--accent-end); text-shadow:0 2px 0 rgba(0,0,0,0.4)}
+    .brand .sub{font-size:12px;color:var(--muted)}
+    .lang-switch{margin-left:auto; display:flex; gap:8px;}
+    .lang-switch button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;color:var(--muted);cursor:pointer;font-weight:600}
+    .lang-switch button.active{background:rgba(255,255,255,0.02); color:#fff; border-color: rgba(255,255,255,0.08)}
+
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:22px;
+      box-shadow: 0 8px 30px rgba(2,22,28,0.6);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .headline{
+      font-family:Cairo, sans-serif;
+      font-weight:800;
+      font-size:34px;
+      line-height:1.03;
+      margin:0 0 12px 0;
+      color: #ffffff;
+    }
+    .blink-text{
+      display:inline-block;
+      animation: pulseText 2.2s linear infinite;
+      text-shadow: 0 12px 30px rgba(0,195,137,0.06);
+      background: linear-gradient(90deg,#ffffff, #d6ffd3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    @keyframes pulseText{
+      0%{opacity:1; transform:translateY(0)}
+      50%{opacity:0.18; transform:translateY(2px)}
+      100%{opacity:1; transform:translateY(0)}
+    }
+    p.lead{color:var(--muted); margin-top:0; margin-bottom:18px; line-height:1.6}
+
+    .buttons{display:flex; gap:12px; align-items:center;}
+    .btn{padding:12px 18px;border-radius:12px;border:0; cursor:pointer; font-weight:700}
+    .btn.primary{
+      background: linear-gradient(90deg,var(--accent-start), var(--accent-end));
+      color:#072b34;
+      box-shadow:0 8px 24px rgba(0,195,137,0.12);
+    }
+    .btn.ghost{
+      background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.05)
+    }
+    .small-thumb{width:72px;height:50px;border-radius:8px;object-fit:cover;border:3px solid rgba(255,255,255,0.03); box-shadow:0 8px 18px rgba(0,0,0,0.6)}
+
+    /* services hidden initially */
+    #services{display:none;margin-top:20px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00)); border-radius:12px}
+    .service{padding:10px;border-radius:10px;margin-bottom:10px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));display:flex;gap:12px;align-items:center}
+    .service h4{margin:0;font-size:16px}
+    .reviews{margin-top:18px;display:grid;grid-template-columns:1fr;gap:10px}
+    .review{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));}
+    .review img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+    .stars{color: #f7d06a; font-weight:800; letter-spacing:2px}
+
+    footer{margin-top:18px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+    .contact{font-size:14px;color:var(--muted)}
+
+    /* responsive small */
+    @media (max-width:420px){
+      .headline{font-size:28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="page" id="page">
+    <header>
+      <div class="logo" aria-hidden="true">ع</div>
+      <div class="brand">
+        <div class="name" data-lang="en">Abdullah Web Design</div>
+        <div class="name" data-lang="ar" style="display:none">عبدالله لتطوير وتصميم الويب</div>
+        <div class="sub" data-lang="en">Professional UI &amp; websites that convert</div>
+        <div class="sub" data-lang="ar" style="display:none">تصاميم واجهات مواقع احترافية وتحويل زوار لعملاء</div>
+      </div>
+
+      <div class="lang-switch" role="tablist" aria-label="language switch">
+        <button id="lang-en" class="active" data-lang-btn="en">English</button>
+        <button id="lang-ar" data-lang-btn="ar">العربية</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1 class="headline">
+          <span data-lang="en">Hello — <span class="blink-text">we build websites that impress your customers</span></span>
+          <span data-lang="ar" style="display:none">مرحبا — <span class="blink-text">ننشئ مواقع تثير إعجاب عملائك</span></span>
+        </h1>
+
+        <p class="lead" data-lang="en">We design custom interfaces that are fast and mobile-friendly.</p>
+        <p class="lead" data-lang="ar" style="display:none">نصمم واجهات مخصصة سريعة ومتجاوبة مع جميع الأجهزة.</p>
+
+        <div class="buttons">
+          <button class="btn primary" id="discoverBtn" data-lang-action="discover">
+            <span data-lang="en">Discover our clients</span>
+            <span data-lang="ar" style="display:none">اكتشف العملاء</span>
+          </button>
+          <button class="btn ghost" id="learnBtn"><span data-lang="en">Learn more</span><span data-lang="ar" style="display:none">تعرف أكثر</span></button>
+        </div>
+
+        <div style="margin-top:12px; display:flex; align-items:center; gap:10px;">
+          <img class="small-thumb" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=60" alt="team">
+        </div>
+
+        <div id="services" aria-hidden="true">
+          <div class="service">
+            <div style="flex:1">
+              <h4 data-lang="en">Custom Website Development</h4>
+              <h4 data-lang="ar" style="display:none">تطوير مواقع مخصصة</h4>
+              <div style="font-size:13px;color:var(--muted)"><span data-lang="en">Fast, responsive and SEO-friendly.</span><span data-lang="ar" style="display:none">سريعة ومتجاوبة ومحسّنة لظهور محركات البحث.</span></div>
+            </div>
+          </div>
+          <div class="service">
+            <div style="flex:1">
+              <h4 data-lang="en">Landing Pages & Funnels</h4>
+              <h4 data-lang="ar" style="display:none">صفحات هبوط احترافية</h4>
+              <div style="font-size:13px;color:var(--muted)"><span data-lang="en">High-converting landing pages for campaigns.</span><span data-lang="ar" style="display:none">صفحات تحويل عالية الأداء للحملات.</span></div>
+            </div>
+          </div>
+          <div class="service">
+            <div style="flex:1">
+              <h4 data-lang="en">UI / UX Design</h4>
+              <h4 data-lang="ar" style="display:none">تصميم واجهات وتجربة المستخدم</h4>
+              <div style="font-size:13px;color:var(--muted)"><span data-lang="en">User-centric design that delights customers.</span><span data-lang="ar" style="display:none">تصميم يضع المستخدم في المركز ويحبّه العملاء.</span></div>
+            </div>
+          </div>
+
+          <div class="reviews">
+            <div class="review">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=60" alt="person1">
+              <div>
+                <div style="font-weight:800">Sara</div>
+                <div class="stars">★★★★★</div>
+                <div style="font-size:13px;color:var(--muted)"><span data-lang="en">Excellent work — increased our sales.</span><span data-lang="ar" style="display:none">عمل ممتاز — زاد مبيعاتنا.</span></div>
+              </div>
+            </div>
+            <div class="review">
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=60" alt="person2">
+              <div>
+                <div style="font-weight:800">Omar</div>
+                <div class="stars">★★★★★</div>
+                <div style="font-size:13px;color:var(--muted)"><span data-lang="en">Fast delivery and great support.</span><span data-lang="ar" style="display:none">تسليم سريع ودعم رائع.</span></div>
+              </div>
+            </div>
+            <div class="review">
+              <img src="https://images.unsplash.com/photo-1545996124-1f2a23f2a2d5?auto=format&fit=crop&w=800&q=60" alt="person3">
+              <div>
+                <div style="font-weight:800">Laila</div>
+                <div class="stars">★★★★★</div>
+                <div style="font-size:13px;color:var(--muted)"><span data-lang="en">Beautiful UI and easy to manage.</span><span data-lang="ar" style="display:none">واجهة جميلة وسهلة الإدارة.</span></div>
+              </div>
+            </div>
+            <div class="review">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=60" alt="person4">
+              <div>
+                <div style="font-weight:800">Hassan</div>
+                <div class="stars">★★★★★</div>
+                <div style="font-size:13px;color:var(--muted)"><span data-lang="en">Highly recommend.</span><span data-lang="ar" style="display:none">أنصح بشدة.</span></div>
+              </div>
+            </div>
+            <div class="review">
+              <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=800&q=60" alt="person5">
+              <div>
+                <div style="font-weight:800">Yousef</div>
+                <div class="stars">★★★★☆</div>
+                <div style="font-size:13px;color:var(--muted)"><span data-lang="en">Great job — small improvements needed.</span><span data-lang="ar" style="display:none">عمل جيد — يحتاج بعض التحسينات.</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <footer>
+        <div class="contact">
+          <div data-lang="en">Contact us via email</div>
+          <div data-lang="ar" style="display:none">تواصل معنا عبر البريد الإلكتروني</div>
+          <div style="margin-top:6px;font-weight:700"><a id="emailLink" href="mailto:waledabdullh928@gmail.com" style="color:var(--accent-end); text-decoration:none;">waledabdullh928@gmail.com</a></div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:12px;color:var(--muted)"><span data-lang="en">Our services</span><span data-lang="ar" style="display:none">خدماتنا</span></div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Language toggling
+    const langEnBtn = document.getElementById('lang-en');
+    const langArBtn = document.getElementById('lang-ar');
+    function setLang(lang){
+      document.querySelectorAll('[data-lang]').forEach(el=>{
+        if(el.getAttribute('data-lang') === lang){
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+      // text with explicit data-lang attributes inside other nodes
+      document.querySelectorAll('[data-lang-btn]').forEach(b=>{
+        b.classList.toggle('active', b.getAttribute('data-lang-btn')===lang);
+      });
+      // direction
+      if(lang==='ar'){
+        document.documentElement.lang='ar';
+        document.documentElement.dir='rtl';
+        document.body.style.fontFamily = "Cairo, sans-serif";
+      } else {
+        document.documentElement.lang='en';
+        document.documentElement.dir='ltr';
+        document.body.style.fontFamily = "Inter, sans-serif";
+      }
+    }
+    // default english first as requested
+    setLang('en');
+
+    langEnBtn.addEventListener('click', ()=> setLang('en'));
+    langArBtn.addEventListener('click', ()=> setLang('ar'));
+
+    // Discover button show/hide services
+    const discoverBtn = document.getElementById('discoverBtn');
+    const services = document.getElementById('services');
+    discoverBtn.addEventListener('click', ()=>{
+      if(services.style.display === 'none' || services.style.display === ''){
+        services.style.display = 'block';
+        services.setAttribute('aria-hidden','false');
+        // smooth scroll into view
+        services.scrollIntoView({behavior:'smooth', block:'start'});
+      } else {
+        services.style.display = 'none';
+        services.setAttribute('aria-hidden','true');
+      }
+    });
+
+    // make sure blinking text still visible toggling languages
+    // handle initial state for elements that have nested data-lang spans
+    document.querySelectorAll('.blink-text').forEach(bt=>{
+      // nothing needed, CSS handles blink animation
+    });
+
+    // small safety: ensure email link uses provided email (user asked)
+    document.getElementById('emailLink').href = 'mailto:waledabdullh928@gmail.com';
+    document.getElementById('emailLink').textContent = 'waledabdullh928@gmail.com';
+
+    // Add tiny edge lights that fade in/out (already CSS animated via ::before/::after)
+    // No extra JS required. This script simply ensures page has no JS errors.
+    console.log('Page ready — default language English');
+
+  </script>
+</body>
+</html>
